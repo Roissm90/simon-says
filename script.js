@@ -71,11 +71,8 @@ function initCustomSelect() {
     customOptions.appendChild(customOption);
   }
 
-  // No toques el texto del trigger para que conserve el texto original del HTML
-  // Y opcionalmente pon el select con valor vacío para que no haya opción seleccionada al inicio
   difficultySelect.value = "";
 }
-
 
 // Mostrar / ocultar opciones
 customTrigger.addEventListener("click", () => {
@@ -95,6 +92,30 @@ function shuffleArray(array) {
     const j = Math.floor(Math.random() * (i + 1));
     [array[i], array[j]] = [array[j], array[i]];
   }
+}
+
+// Función para reproducir beep usando Web Audio API
+function playBeep() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const oscillator = ctx.createOscillator();
+  const gainNode = ctx.createGain();
+
+  oscillator.type = "sine";         // Onda sinusoidal, más suave que square
+  oscillator.frequency.value = 523; // Nota C5 (más agradable que A4)
+  gainNode.gain.setValueAtTime(0.15, ctx.currentTime);  // Volumen inicial
+
+  oscillator.connect(gainNode);
+  gainNode.connect(ctx.destination);
+
+  oscillator.start();
+
+  // Fade out suave en 200 ms
+  gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+
+  setTimeout(() => {
+    oscillator.stop();
+    ctx.close();
+  }, 200);
 }
 
 // Juego
@@ -177,6 +198,7 @@ function playSequence() {
     const color = gameSequence[i];
     const slice = document.querySelector(`.slice.${color}`);
     flashButton(slice);
+    playBeep();  // Suena cada vez que la CPU "clickea"
     i++;
 
     if (i >= gameSequence.length) {
@@ -195,6 +217,8 @@ function flashButton(slice) {
 
 function handlePlayerClick(e) {
   if (!inputEnabled) return;
+
+  playBeep(); // Suena al hacer click el jugador
 
   const color = e.target.dataset.color;
   userSequence.push(color);
