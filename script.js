@@ -100,8 +100,8 @@ function playBeep() {
   const oscillator = ctx.createOscillator();
   const gainNode = ctx.createGain();
 
-  oscillator.type = "sine";         // Onda sinusoidal, más suave que square
-  oscillator.frequency.value = 523; // Nota C5 (más agradable que A4)
+  oscillator.type = "sine";         // Onda sinusoidal, más suave
+  oscillator.frequency.value = 523; // Nota C5 (más agradable)
   gainNode.gain.setValueAtTime(0.15, ctx.currentTime);  // Volumen inicial
 
   oscillator.connect(gainNode);
@@ -198,7 +198,7 @@ function playSequence() {
     const color = gameSequence[i];
     const slice = document.querySelector(`.slice.${color}`);
     flashButton(slice);
-    playBeep();  // Suena cada vez que la CPU "clickea"
+    playBeep();  // Suena cuando la CPU "clickea"
     i++;
 
     if (i >= gameSequence.length) {
@@ -218,7 +218,7 @@ function flashButton(slice) {
 function handlePlayerClick(e) {
   if (!inputEnabled) return;
 
-  playBeep(); // Suena al hacer click el jugador
+  playBeep(); // Suena cuando el jugador clica
 
   const color = e.target.dataset.color;
   userSequence.push(color);
