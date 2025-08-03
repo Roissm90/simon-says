@@ -137,9 +137,16 @@ body {
     overflow: hidden;
     transform: rotate(-90deg);
     width: 90%;
-    height: 0;
+    //height: 0;
     max-width: 420px;
     aspect-ratio: 1;
+
+    .picture {
+      width: 100%;
+      object-position: center;
+      aspect-ratio: 1;
+      transform: rotate(100deg);
+    }
 
     .slice {
       position: absolute;
